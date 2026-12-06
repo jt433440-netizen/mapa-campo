@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Mapa do Campo</title>
+<meta name="theme-color" content="#16241b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mapa Campo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Mapa de satélite"></div>
+<div id="cross" hidden><span></span></div>
+
+<header class="top">
+  <strong class="brand">Mapa do Campo</strong>
+  <button id="net" class="chip" type="button">Online</button>
+  <button id="coord" class="chip mono" type="button" title="Copiar coordenada do centro">—</button>
+</header>
+
+<div class="fabs">
+  <button id="bLayers" class="fab" type="button" aria-label="Camadas"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Zm-7.6 8.7L2 13l10 5 10-5-2.4-1.3L12 15.5l-7.6-3.8Zm0 4L2 17l10 5 10-5-2.4-1.3L12 19.5l-7.6-3.8Z"/></svg></button>
+  <button id="bGps" class="fab" type="button" aria-label="Minha localização"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg></button>
+</div>
+
+<div id="mode" class="mode" hidden>
+  <div id="modeText" class="modeText"></div>
+  <div id="modeBtns" class="modeBtns"></div>
+</div>
+
+<div id="recBar" class="rec" hidden>
+  <span class="dot"></span><span id="recText">Gravando trilha</span>
+  <button id="recStop" type="button" class="btn sm danger">Parar</button>
+</div>
+
+<nav class="dock">
+  <button data-act="dl" type="button"><svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 18h16v2H4v-2Z"/></svg>Baixar</button>
+  <button data-act="pt" type="button"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>Ponto</button>
+  <button data-act="area" type="button"><svg viewBox="0 0 24 24"><path d="M4 4h6v2h6V4h4v6h-2v6h2v4h-6v-2H8v2H4v-6h2V8H4V4Zm4 4v8h2v2h4v-2h2V8h-2V6h-4v2H8Z"/></svg>Área</button>
+  <button data-act="trk" type="button"><svg viewBox="0 0 24 24"><path d="M6 3a3 3 0 0 0-1 5.8V21h2V8.8A3 3 0 0 0 6 3Zm12 6a3 3 0 0 0-3 3c0 2.2 3 6 3 6s3-3.8 3-6a3 3 0 0 0-3-3ZM9 11h3v2H9v-2Zm0 4h4v2H9v-2Z"/></svg>Trilha</button>
+  <button data-act="list" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h2v2H4V5Zm4 0h12v2H8V5Zm-4 6h2v2H4v-2Zm4 0h12v2H8v-2Zm-4 6h2v2H4v-2Zm4 0h12v2H8v-2Z"/></svg>Meus itens</button>
+</nav>
+
+<div id="scrim" hidden></div>
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+  <div class="grab"></div>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="fileIn" type="file" accept=".kml,.gpx,application/vnd.google-earth.kml+xml,application/gpx+xml,text/xml" hidden>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
