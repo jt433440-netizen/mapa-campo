@@ -1,70 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>Mapa de Campo</title>
-  <meta name="description" content="Mapa de satélite offline para uso no campo">
-  <meta name="theme-color" content="#1e5e30">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Mapa Offline">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="icons/icon-192.png">
-  <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="app.css">
-</head>
-<body>
-  <div id="map" role="application" aria-label="Mapa"></div>
-
-  <!-- Barra de cima -->
-  <header id="topo">
-    <button id="btnFonte" class="chip" aria-label="Trocar imagem de satélite">🛰️ <span id="nomeFonte">Sentinel-2</span></button>
-    <span id="statusRede" class="chip estado">…</span>
-  </header>
-
-  <!-- Mira central (aparece ao marcar ponto) -->
-  <div id="mira" hidden aria-hidden="true"></div>
-
-  <!-- Aviso de modo (ex.: desenhar área) -->
-  <div id="faixaModo" hidden>
-    <p id="textoModo"></p>
-    <div class="linha">
-      <button id="btnModoTela" class="btn claro">Usar a tela toda</button>
-      <button id="btnModoCancelar" class="btn perigo">Cancelar</button>
-    </div>
-  </div>
-
-  <!-- Informação do GPS -->
-  <div id="infoGps" hidden></div>
-
-  <!-- Barra de botões de baixo -->
-  <nav id="barra">
-    <button id="btnGps" class="btn-grande"><span class="ic">📍</span><span>Minha<br>localização</span></button>
-    <button id="btnBaixar" class="btn-grande"><span class="ic">⬇️</span><span>Baixar<br>área</span></button>
-    <button id="btnPonto" class="btn-grande"><span class="ic">📌</span><span>Marcar<br>ponto</span></button>
-    <button id="btnMenu" class="btn-grande"><span class="ic">☰</span><span>Menu</span></button>
-  </nav>
-
-  <!-- Painel (folha de baixo) -->
-  <div id="fundo" hidden></div>
-  <section id="painel" hidden role="dialog" aria-modal="true">
-    <div class="painel-topo">
-      <h2 id="painelTitulo"></h2>
-      <button id="painelFechar" class="fechar" aria-label="Fechar">✕</button>
-    </div>
-    <div id="painelCorpo"></div>
-  </section>
-
-  <div id="aviso" hidden role="status"></div>
-
-  <input type="file" id="arquivoImportar" accept=".geojson,.json,application/geo+json,application/json" hidden>
-
-  <script src="vendor/leaflet.js"></script>
-  <script src="config.js"></script>
-  <script src="db.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Offline</title>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (/\/v2\/$/.test(r.scope)) r.unregister(); }); });
+location.replace('../');
+</script></head>
+<body style="font-family:sans-serif;font-size:20px;padding:24px">O app mudou para o endereço principal. <a href="../">Abrir o Mapa Offline</a></body></html>

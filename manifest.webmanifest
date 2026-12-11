@@ -1,15 +1,18 @@
 {
-  "name": "Mapa do Campo",
-  "short_name": "Mapa Campo",
-  "description": "Mapa de satélite offline para fazenda: pontos, áreas em hectares, trilhas e calculadora de aplicação.",
+  "name": "Mapa Offline — Satélite (v2)",
+  "short_name": "Mapa Offline",
+  "description": "Mapa de satélite que funciona sem internet, com GPS e pontos marcados.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#16241b",
-  "theme_color": "#16241b",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#1e5e30",
+  "theme_color": "#1e5e30",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
