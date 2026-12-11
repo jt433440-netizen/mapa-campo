@@ -19,3 +19,11 @@ Aplicativo web (PWA) de mapa de satélite offline para fazenda.
 - GPS do celular: erro típico de 3 a 10 m. Serve para estimativa, não substitui georreferenciamento (CAR/SIGEF).
 - No iPhone, a gravação de trilha para se a tela bloquear ou o app sair da frente.
 - Não abrir o `index.html` direto do arquivo: precisa estar hospedado em HTTPS (ex.: GitHub Pages).
+
+## Versão 2 (pasta `v2/`)
+Endereço: https://jt433440-netizen.github.io/mapa-campo/v2/
+
+- Imagens: Sentinel-2 cloudless (EOX, ~10 m, pode baixar para uso offline; licença CC BY-NC-SA 4.0, uso não comercial) e Mapbox Satellite (alta resolução, só online — os termos da Mapbox só permitem cache offline pelos SDKs móveis oficiais; a chave fica só no aparelho).
+- Baixar área: desenha o retângulo, escolhe o zoom máximo, mostra blocos e MB antes, barra de progresso.
+- GPS com precisão, pontos (porteira, cocho, sede…) com exportar/importar GeoJSON, lista de áreas baixadas, armazenamento persistente.
+- Usa banco de dados próprio (`mapa-campo-v2`), separado da versão da raiz.
