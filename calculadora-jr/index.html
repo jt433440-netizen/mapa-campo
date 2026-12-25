@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>CALCULADORA JR</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071630">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calculadora JR">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{background:var(--deep);-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--bg:#0b1f3f;--ink:#ffffff;--sub:#b9cbe6;--line:#34527f;--field:#15305a;--deep:#071630;--pay:#1f5fc9;--sky:#7cc4ff;--err:#ffb3a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(16px,env(safe-area-inset-left),calc((100vw - 620px)/2))}
+header{background:var(--deep);color:#fff;padding-block:calc(20px + env(safe-area-inset-top)) 18px}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:20px;line-height:1.2;margin:32px 0 12px}
+.pay{background:var(--pay);border-radius:14px;padding:18px 16px;margin:24px 0 0}
+.pay p{margin:0;font-size:17px;line-height:1.4}
+.pay .tot{font-size:clamp(38px,12vw,54px);line-height:1.1;font-weight:700;margin:2px 0 14px;overflow-wrap:normal}
+.pay .big{font-size:21px;font-weight:600}
+main{padding-block:20px calc(48px + env(safe-area-inset-bottom))}
+header p{margin:8px 0 0;font-size:15px;color:var(--sub)}
+.f{margin:0 0 16px}
+.bx{background:var(--field);border-radius:8px;margin:8px 0 0;padding:4px 12px}
+.bx div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:6px 0}.bx b{font-size:24px;line-height:1.2}
+label{display:block;font-size:15px;color:var(--sub);margin:0 0 6px}
+.d{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+input,select{display:block;width:100%;height:48px;margin:0;padding:0 12px;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#er{color:var(--err);margin:0;font-weight:600}#er:not(:empty){margin:0 0 16px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.r b{text-align:right}
+#ps div{padding:3px 0;color:var(--sub)}
+#lk{padding-block:28px}#lk button{width:100%;height:48px;margin:12px 0 0;border:0;border-radius:8px;background:var(--pay);color:#fff;font:inherit;font-weight:600}#lk p{color:var(--err);font-weight:600}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>CALCULADORA JR</h1><p id="dt" hidden>Preços do catálogo conferidos em 24/12/2026</p></header>
+<main id="lk" hidden><form id="lf"><label for="sn">Senha do app</label><input id="sn" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="lb">Entrar</button><p id="le" role="alert"></p></form></main>
+<main id="mn" hidden>
+<div class="f"><label for="p">Produto</label><select id="p"></select></div>
+<div class="f"><label for="pz">Pagamento</label><select id="pz"><option value="0">À vista</option><option value="1">30 dias</option><option value="2">60 dias</option><option value="3">90 dias</option><option value="4">120 dias</option></select><div id="vl" class="bx" aria-live="polite"></div></div>
+<div class="f"><label for="do">Dose da bula</label><div class="d" style="grid-template-columns:minmax(0,1fr) 148px"><input id="do" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er"><select id="du" aria-label="Unidade da dose"><option value="L">L por ha</option><option value="mL">mL por ha</option><option value="kg">kg por ha</option><option value="g">g por ha</option><option value="mL%">mL em 100 L</option><option value="g%">g em 100 L</option></select></div>
+<label for="cv" style="margin:12px 0 6px">Calda por hectare, em litros (ver na bula)</label><input id="cv" type="text" inputmode="decimal" autocomplete="off" value="200">
+<div class="bx" aria-live="polite" aria-atomic="true"><div><span>Na bomba de 20 L</span><b id="bo">-</b></div></div></div>
+<div class="f"><label for="ar">Área do cliente</label><div class="d"><input id="ar" type="text" inputmode="decimal" autocomplete="off" aria-describedby="er"><select id="au" aria-label="Unidade da área"><option value="alq">alq</option><option value="ha">ha</option></select></div></div>
+<p id="er" aria-live="polite"></p>
+<div class="r"><span>Custo por alqueire</span><b id="ca">-</b></div>
+<div class="r"><span>Custo por hectare</span><b id="ch">-</b></div>
+<div class="r"><span>Produto na área</span><b id="qt">-</b></div>
+<div class="r"><span>Sobra</span><b id="so">-</b></div>
+<div class="pay" aria-live="polite" aria-atomic="true"><p id="pg">Ele vai pagar</p><p class="tot" id="tt">-</p><p>O cliente leva</p><p class="big" id="lv">-</p></div>
+<h2>A conta, passo a passo</h2><div id="ps"></div>
+</main>
+<script>
+{
+let P=[],G=[],UD={};
+const T=["g3t14v0W9jBpn71yNaofRA==","WyLelkIooBkibm3/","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"]; // tabela cifrada (AES-GCM)
+const $=i=>document.getElementById(i),IDS=["p","pz","do","du","cv","ar","au"],KEY="calc-alqueire";
+const F=(n,d)=>n.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:d===undefined?2:d});
+const R=n=>"R$ "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function N(s){s=String(s).trim();if(!s)return NaN;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return /^\d*\.?\d+$/.test(s)?+s:NaN}
+const K={L:1,mL:.001,kg:1000,g:1},liq=u=>u==="L"||u==="mL";
+// escolhe a combinação de embalagens mais barata que cobre a área
+function pack(q,A,a,B,b){let m=null;const c=x=>Math.max(0,Math.ceil(x-1e-9)),t=c(q/A);if(!b)return{n:t,k:0,t:t*a};for(let i=0;i<=t;i++){const k=c((q-i*A)/B),v=i*a+k*b;if(!m||v<m.t-1e-9||(Math.abs(v-m.t)<1e-9&&i*A+k*B<m.n*A+m.k*B))m={n:i,k:k,t:v}}return m}
+const state=()=>({v:Object.fromEntries(IDS.map(i=>[i,$(i).value])),n:P[$("p").value]?.[0]});
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+function clr(e){$("er").textContent=e;["ca","ch","qt","so","lv","tt"].forEach(i=>$(i).textContent="-");$("ps").textContent="";keep()}
+function calc(){
+const x=P[$("p").value],z=+$("pz").value,a=x[1][z],em=x[2],eu=x[3],b=x[4]?x[4][z]:0,B=x[5]||0,cv=N($("cv").value),dg=N($("do").value),dt=$("du").value,pc=dt.endsWith("%"),du=dt.replace("%",""),d=pc&&dg>0&&cv>0?dg*cv/100:dg,ar=N($("ar").value),pz=$("pz").selectedOptions[0].textContent;
+$("vl").textContent="";[[em,a],[B,b]].forEach(([t,v],i)=>{if(i&&!t)return;const e=document.createElement("div"),n=document.createElement("span"),k=document.createElement("b");n.textContent="Embalagem de "+F(t)+" "+eu;k.textContent=v?R(v):"sem preço";e.append(n,k);$("vl").appendChild(e)});
+const bb=d*K[du]*20/cv,lb=liq(du);
+$("bo").textContent=d>0&&cv>0?(lb?(bb>=1?F(bb)+" L":F(bb*1000,1)+" mL"):F(bb,1)+" g"):"-";
+if(!a)return clr("Esse produto só tem preço à vista no catálogo.");
+if(!(d>0))return clr("Digite a dose da bula para o mato, a praga ou a doença que o cliente tem.");
+if(pc&&!(cv>0))return clr("Digite a calda por hectare, porque essa dose depende dela.");
+if(!(ar>0))return clr("Digite a área.");
+if(ar>1e5)return clr("Confira a área, está grande demais.");
+if(liq(eu)!==liq(du))return clr("A embalagem e a dose precisam combinar: litro com mL, ou quilo com grama.");
+$("er").textContent="";
+const base=liq(eu)?"L":"g",A=em*K[eu],D=d*K[du],B1=B*K[eu],ha=$("au").value==="alq"?ar*2.42:ar,un=a/A,h=un*D,q=D*ha,r=pack(q,A,a,B1,b),so=r.n*A+r.k*B1-q;
+const Q=x=>base==="g"&&x>=1000?F(x/1000,3)+" kg":base==="L"&&x>0&&x<1?F(x*1000,0)+" mL":F(x)+" "+base;
+$("ca").textContent=R(h*2.42);$("ch").textContent=R(h);$("qt").textContent=Q(q);$("so").textContent=Q(Math.max(0,so));
+const w=[];if(r.n)w.push(F(r.n)+" de "+F(em)+" "+eu);if(r.k)w.push(F(r.k)+" de "+F(B)+" "+eu);
+$("lv").textContent=w.join(" + ");$("pg").textContent="Ele vai pagar, "+pz.toLowerCase();$("tt").textContent=R(r.t);
+const st=["1. Área: "+($("au").value==="alq"?F(ar)+" alq × 2,42 = ":"")+F(ha)+" ha","2. Preço de 1 "+(base==="L"?"litro":"grama")+": "+F(a)+" ÷ "+F(A)+" = R$ "+F(un,4),(pc?"Dose por hectare: "+F(dg)+" "+du+" × "+F(cv)+" ÷ 100 = "+F(d)+" "+du:""),"3. Custo de 1 hectare: R$ "+F(un,4)+" × "+F(D)+" = "+R(h),"4. Custo na área: "+R(h)+" × "+F(ha)+" = "+R(h*ha)];
+$("ps").textContent="";st.filter(Boolean).forEach(t=>{const e=document.createElement("div");e.textContent=t;$("ps").appendChild(e)});
+keep()}
+function pick(){const x=P[$("p").value];$("du").value=UD[x[0]]||x[3];$("do").value="";calc()}
+function lista(){let og;P.forEach((x,i)=>{const g=G.find(y=>y[1]===x[0]);if(g){og=document.createElement("optgroup");og.label=g[0];$("p").appendChild(og)}const o=document.createElement("option");o.value=i;o.textContent=x[0];og.appendChild(o)})}
+$("p").addEventListener("change",pick);
+$("pz").addEventListener("change",calc);
+["do","cv","ar"].forEach(i=>$(i).addEventListener("input",calc));
+["du","au"].forEach(i=>$(i).addEventListener("change",calc));
+// volta de onde parou
+function start(d){
+if(!d||!d.v){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+const j=d&&d.v?P.findIndex(x=>x[0]===d.n):-1;
+if(j>=0){IDS.forEach(i=>{if(typeof d.v[i]==="string")$(i).value=d.v[i]});$("p").value=j}
+else{$("p").value=P.findIndex(x=>x[0]==="Triclon");pick();$("do").value="1,5";$("ar").value="8"}
+calc()}
+const SK="calc-senha",by=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function abre(w){
+const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(w),"PBKDF2",false,["deriveKey"]);
+const a=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:by(T[0]),iterations:600000},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+[P,G,UD]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:by(T[1])},a,by(T[2]))));
+$("lk").hidden=true;$("mn").hidden=$("dt").hidden=false;lista();start()}
+$("lf").addEventListener("submit",async e=>{e.preventDefault();const w=$("sn").value.toLowerCase().replace(/[^a-z0-9]/g,"");if(!w)return;$("lb").disabled=true;$("le").textContent="";
+try{await abre(w);try{localStorage.setItem(SK,w)}catch(x){}}catch(x){$("le").textContent="Senha errada. Confira e tente de novo."}$("lb").disabled=false});
+(async()=>{let w=null;try{w=localStorage.getItem(SK)}catch(e){}if(w)try{return await abre(w)}catch(e){}$("lk").hidden=false})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script></body></html>
